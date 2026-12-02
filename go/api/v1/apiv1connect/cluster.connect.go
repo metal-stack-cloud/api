@@ -74,6 +74,8 @@ type ClusterServiceClient interface {
 	// Update a cluster
 	Update(context.Context, *connect.Request[v1.ClusterServiceUpdateRequest]) (*connect.Response[v1.ClusterServiceUpdateResponse], error)
 	// GetCredentials of a cluster
+	//
+	// Deprecated: do not use.
 	GetCredentials(context.Context, *connect.Request[v1.ClusterServiceGetCredentialsRequest]) (*connect.Response[v1.ClusterServiceGetCredentialsResponse], error)
 	// GetAdminKubeconfig of a cluster
 	GetAdminKubeconfig(context.Context, *connect.Request[v1.ClusterServiceGetAdminKubeconfigRequest]) (*connect.Response[v1.ClusterServiceGetAdminKubeconfigResponse], error)
@@ -202,6 +204,8 @@ func (c *clusterServiceClient) Update(ctx context.Context, req *connect.Request[
 }
 
 // GetCredentials calls api.v1.ClusterService.GetCredentials.
+//
+// Deprecated: do not use.
 func (c *clusterServiceClient) GetCredentials(ctx context.Context, req *connect.Request[v1.ClusterServiceGetCredentialsRequest]) (*connect.Response[v1.ClusterServiceGetCredentialsResponse], error) {
 	return c.getCredentials.CallUnary(ctx, req)
 }
@@ -236,6 +240,8 @@ type ClusterServiceHandler interface {
 	// Update a cluster
 	Update(context.Context, *connect.Request[v1.ClusterServiceUpdateRequest]) (*connect.Response[v1.ClusterServiceUpdateResponse], error)
 	// GetCredentials of a cluster
+	//
+	// Deprecated: do not use.
 	GetCredentials(context.Context, *connect.Request[v1.ClusterServiceGetCredentialsRequest]) (*connect.Response[v1.ClusterServiceGetCredentialsResponse], error)
 	// GetAdminKubeconfig of a cluster
 	GetAdminKubeconfig(context.Context, *connect.Request[v1.ClusterServiceGetAdminKubeconfigRequest]) (*connect.Response[v1.ClusterServiceGetAdminKubeconfigResponse], error)
