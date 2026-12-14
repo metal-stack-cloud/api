@@ -49,6 +49,7 @@ service ClusterService {
   }
   // GetCredentials of a cluster
   rpc GetCredentials(ClusterServiceGetCredentialsRequest) returns (ClusterServiceGetCredentialsResponse) {
+    option deprecated = true;
     option (project_roles) = PROJECT_ROLE_OWNER;
     option (project_roles) = PROJECT_ROLE_EDITOR;
   }
@@ -218,6 +219,7 @@ message ClusterServiceOperateRequest {
 
 // ClusterServiceGetCredentialsRequest is the request payload for a cluster get request
 message ClusterServiceGetCredentialsRequest {
+  option deprecated = true;
   // Uuid of the cluster
   string uuid = 1 [(buf.validate.field).string.uuid = true];
   // Project of the cluster
@@ -402,6 +404,7 @@ message ClusterServiceGetResponse {
 
 // ClusterServiceGetCredentialsResponse is the response payload of a cluster get credentials request
 message ClusterServiceGetCredentialsResponse {
+  option deprecated = true;
   // Cluster is the cluster
   string kubeconfig = 1;
 }

@@ -357,6 +357,7 @@ export declare const ClusterServiceOperateRequestSchema: GenMessage<ClusterServi
  * ClusterServiceGetCredentialsRequest is the request payload for a cluster get request
  *
  * @generated from message api.v1.ClusterServiceGetCredentialsRequest
+ * @deprecated
  */
 export type ClusterServiceGetCredentialsRequest = Message<"api.v1.ClusterServiceGetCredentialsRequest"> & {
     /**
@@ -381,6 +382,7 @@ export type ClusterServiceGetCredentialsRequest = Message<"api.v1.ClusterService
 /**
  * Describes the message api.v1.ClusterServiceGetCredentialsRequest.
  * Use `create(ClusterServiceGetCredentialsRequestSchema)` to create a new message.
+ * @deprecated
  */
 export declare const ClusterServiceGetCredentialsRequestSchema: GenMessage<ClusterServiceGetCredentialsRequest>;
 /**
@@ -819,6 +821,7 @@ export declare const ClusterServiceGetResponseSchema: GenMessage<ClusterServiceG
  * ClusterServiceGetCredentialsResponse is the response payload of a cluster get credentials request
  *
  * @generated from message api.v1.ClusterServiceGetCredentialsResponse
+ * @deprecated
  */
 export type ClusterServiceGetCredentialsResponse = Message<"api.v1.ClusterServiceGetCredentialsResponse"> & {
     /**
@@ -831,6 +834,7 @@ export type ClusterServiceGetCredentialsResponse = Message<"api.v1.ClusterServic
 /**
  * Describes the message api.v1.ClusterServiceGetCredentialsResponse.
  * Use `create(ClusterServiceGetCredentialsResponseSchema)` to create a new message.
+ * @deprecated
  */
 export declare const ClusterServiceGetCredentialsResponseSchema: GenMessage<ClusterServiceGetCredentialsResponse>;
 /**
@@ -1064,6 +1068,7 @@ export declare const ClusterService: GenService<{
      * GetCredentials of a cluster
      *
      * @generated from rpc api.v1.ClusterService.GetCredentials
+     * @deprecated
      */
     getCredentials: {
         methodKind: "unary";

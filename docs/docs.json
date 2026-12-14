@@ -5372,7 +5372,10 @@
               "oneofdecl": "_expiration",
               "defaultValue": ""
             }
-          ]
+          ],
+          "options": {
+            "deprecated": true
+          }
         },
         {
           "name": "ClusterServiceGetCredentialsResponse",
@@ -5396,7 +5399,10 @@
               "oneofdecl": "",
               "defaultValue": ""
             }
-          ]
+          ],
+          "options": {
+            "deprecated": true
+          }
         },
         {
           "name": "ClusterServiceGetRequest",
@@ -6484,7 +6490,10 @@
               "responseType": "ClusterServiceGetCredentialsResponse",
               "responseLongType": "ClusterServiceGetCredentialsResponse",
               "responseFullType": "api.v1.ClusterServiceGetCredentialsResponse",
-              "responseStreaming": false
+              "responseStreaming": false,
+              "options": {
+                "deprecated": true
+              }
             },
             {
               "name": "GetAdminKubeconfig",

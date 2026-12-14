@@ -775,6 +775,8 @@ func (x *ClusterServiceOperateRequest) GetOperate() Operate {
 }
 
 // ClusterServiceGetCredentialsRequest is the request payload for a cluster get request
+//
+// Deprecated: Marked as deprecated in api/v1/cluster.proto.
 type ClusterServiceGetCredentialsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Uuid of the cluster
@@ -1734,6 +1736,8 @@ func (x *ClusterServiceGetResponse) GetCluster() *Cluster {
 }
 
 // ClusterServiceGetCredentialsResponse is the response payload of a cluster get credentials request
+//
+// Deprecated: Marked as deprecated in api/v1/cluster.proto.
 type ClusterServiceGetCredentialsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Cluster is the cluster
@@ -2182,14 +2186,14 @@ const file_api_v1_cluster_proto_rawDesc = "" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12$\n" +
 	"\aproject\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x02\x18\x80\x01R\aproject\x123\n" +
-	"\aoperate\x18\x03 \x01(\x0e2\x0f.api.v1.OperateB\b\xbaH\x05\x82\x01\x02\x10\x01R\aoperate\"\xb8\x01\n" +
+	"\aoperate\x18\x03 \x01(\x0e2\x0f.api.v1.OperateB\b\xbaH\x05\x82\x01\x02\x10\x01R\aoperate\"\xbc\x01\n" +
 	"#ClusterServiceGetCredentialsRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12$\n" +
 	"\aproject\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x02\x18\x80\x01R\aproject\x12>\n" +
 	"\n" +
 	"expiration\x18\x04 \x01(\v2\x19.google.protobuf.DurationH\x00R\n" +
-	"expiration\x88\x01\x01B\r\n" +
+	"expiration\x88\x01\x01:\x02\x18\x01B\r\n" +
 	"\v_expiration\"\xbc\x01\n" +
 	"'ClusterServiceGetAdminKubeconfigRequest\x12\x1c\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12$\n" +
@@ -2276,11 +2280,11 @@ const file_api_v1_cluster_proto_rawDesc = "" +
 	"\x1cClusterServiceCreateResponse\x12)\n" +
 	"\acluster\x18\x01 \x01(\v2\x0f.api.v1.ClusterR\acluster\"F\n" +
 	"\x19ClusterServiceGetResponse\x12)\n" +
-	"\acluster\x18\x01 \x01(\v2\x0f.api.v1.ClusterR\acluster\"F\n" +
+	"\acluster\x18\x01 \x01(\v2\x0f.api.v1.ClusterR\acluster\"J\n" +
 	"$ClusterServiceGetCredentialsResponse\x12\x1e\n" +
 	"\n" +
 	"kubeconfig\x18\x01 \x01(\tR\n" +
-	"kubeconfig\"J\n" +
+	"kubeconfig:\x02\x18\x01\"J\n" +
 	"(ClusterServiceGetAdminKubeconfigResponse\x12\x1e\n" +
 	"\n" +
 	"kubeconfig\x18\x01 \x01(\tR\n" +
@@ -2303,7 +2307,7 @@ const file_api_v1_cluster_proto_rawDesc = "" +
 	"\x13OPERATE_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11OPERATE_RECONCILE\x10\x01\x12\x14\n" +
 	"\x10OPERATE_MAINTAIN\x10\x02\x12\x11\n" +
-	"\rOPERATE_RETRY\x10\x032\xb3\b\n" +
+	"\rOPERATE_RETRY\x10\x032\xb6\b\n" +
 	"\x0eClusterService\x12_\n" +
 	"\x06Create\x12#.api.v1.ClusterServiceCreateRequest\x1a$.api.v1.ClusterServiceCreateResponse\"\n" +
 	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12W\n" +
@@ -2312,8 +2316,8 @@ const file_api_v1_cluster_proto_rawDesc = "" +
 	"\vWatchStatus\x12(.api.v1.ClusterServiceWatchStatusRequest\x1a).api.v1.ClusterServiceWatchStatusResponse\"\v\xca\xf3\x18\x03\x01\x02\x03\xe8\xf3\x18\x020\x01\x12[\n" +
 	"\x06Delete\x12#.api.v1.ClusterServiceDeleteRequest\x1a$.api.v1.ClusterServiceDeleteResponse\"\x06\xca\xf3\x18\x02\x01\x02\x12_\n" +
 	"\x06Update\x12#.api.v1.ClusterServiceUpdateRequest\x1a$.api.v1.ClusterServiceUpdateResponse\"\n" +
-	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12s\n" +
-	"\x0eGetCredentials\x12+.api.v1.ClusterServiceGetCredentialsRequest\x1a,.api.v1.ClusterServiceGetCredentialsResponse\"\x06\xca\xf3\x18\x02\x01\x02\x12\x7f\n" +
+	"\xca\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12v\n" +
+	"\x0eGetCredentials\x12+.api.v1.ClusterServiceGetCredentialsRequest\x1a,.api.v1.ClusterServiceGetCredentialsResponse\"\t\xca\xf3\x18\x02\x01\x02\x88\x02\x01\x12\x7f\n" +
 	"\x12GetAdminKubeconfig\x12/.api.v1.ClusterServiceGetAdminKubeconfigRequest\x1a0.api.v1.ClusterServiceGetAdminKubeconfigResponse\"\x06\xca\xf3\x18\x02\x01\x02\x12\x83\x01\n" +
 	"\x13GetViewerKubeconfig\x120.api.v1.ClusterServiceGetViewerKubeconfigRequest\x1a1.api.v1.ClusterServiceGetViewerKubeconfigResponse\"\a\xca\xf3\x18\x03\x01\x02\x03\x12^\n" +
 	"\aOperate\x12$.api.v1.ClusterServiceOperateRequest\x1a%.api.v1.ClusterServiceOperateResponse\"\x06\xca\xf3\x18\x02\x01\x02B\x85\x01\n" +
