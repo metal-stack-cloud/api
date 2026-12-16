@@ -404,7 +404,7 @@
           "name": "predefined",
           "longName": ".google.protobuf.FieldOptions.predefined",
           "fullName": ".google.protobuf.FieldOptions.predefined",
-          "description": "Specifies predefined rules. When extending a standard rule message,\nthis adds additional CEL expressions that apply when the extension is used.\n\n```proto\nextend buf.validate.Int32Rules {\n  bool is_zero [(buf.validate.predefined).cel = {\n    id: \"int32.is_zero\",\n    message: \"value must be zero\",\n    expression: \"!rule || this == 0\",\n  }];\n}\n\nmessage Foo {\n  int32 reserved = 1 [(buf.validate.field).int32.(is_zero) = true];\n}\n```",
+          "description": "Specifies predefined rules. When extending a standard rule message,\nthis adds additional CEL expressions that apply when the extension is used.\n\n```proto\nextend buf.validate.Int32Rules {\n  bool is_zero = 1001 [(buf.validate.predefined).cel = {\n    id: \"int32.is_zero\",\n    message: \"must be zero\",\n    expression: \"!rule || this == 0\",\n  }];\n}\n\nmessage Foo {\n  int32 reserved = 1 [(buf.validate.field).int32.(is_zero) = true];\n}\n```",
           "label": "optional",
           "type": "PredefinedRules",
           "longType": "PredefinedRules",
@@ -471,7 +471,7 @@
             },
             {
               "name": "not_in",
-              "description": "requires the field's type_url to be not equal to any of the specified values. If it matches any of the specified values, an error message is generated.\n\n```proto\nmessage MyAny {\n  //  The `value` field must not have a `type_url` equal to any of the specified values.\n  google.protobuf.Any value = 1 [(buf.validate.field).any = {\n      not_in: [\"type.googleapis.com/ForbiddenType1\", \"type.googleapis.com/ForbiddenType2\"]\n  }];\n}\n```",
+              "description": "`not_in` requires the field's type_url to be not equal to any of the specified values. If it matches any of the specified values, an error message is generated.\n\n```proto\nmessage MyAny {\n  //  The `value` field must not have a `type_url` equal to any of the specified values.\n  google.protobuf.Any value = 1 [(buf.validate.field).any = {\n      not_in: [\"type.googleapis.com/ForbiddenType1\", \"type.googleapis.com/ForbiddenType2\"]\n  }];\n}\n```",
               "label": "repeated",
               "type": "string",
               "longType": "string",
@@ -507,7 +507,7 @@
             },
             {
               "name": "example",
-              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyBool {\n  bool value = 1 [\n    (buf.validate.field).bool.example = 1,\n    (buf.validate.field).bool.example = 2\n  ];\n}\n```",
+              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyBool {\n  bool value = 1 [\n    (buf.validate.field).bool.example = true,\n    (buf.validate.field).bool.example = false\n  ];\n}\n```",
               "label": "repeated",
               "type": "bool",
               "longType": "bool",
@@ -531,7 +531,7 @@
           "fields": [
             {
               "name": "const",
-              "description": "`const` requires the field value to exactly match the specified bytes\nvalue. If the field value doesn't match, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // value must be \"\\x01\\x02\\x03\\x04\"\n  bytes value = 1 [(buf.validate.field).bytes.const = \"\\x01\\x02\\x03\\x04\"];\n}\n```",
+              "description": "`const` requires the field value to exactly match the specified bytes\nvalue. If the field value doesn't match, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // must be \"\\x01\\x02\\x03\\x04\"\n  bytes value = 1 [(buf.validate.field).bytes.const = \"\\x01\\x02\\x03\\x04\"];\n}\n```",
               "label": "optional",
               "type": "bytes",
               "longType": "bytes",
@@ -567,7 +567,7 @@
             },
             {
               "name": "max_len",
-              "description": "`max_len` requires the field value to have at most the specified maximum\nlength in bytes.\nIf the field value exceeds the requirement, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // value must be at most 6 bytes.\n  optional bytes value = 1 [(buf.validate.field).bytes.max_len = 6];\n}\n```",
+              "description": "`max_len` requires the field value to have at most the specified maximum\nlength in bytes.\nIf the field value exceeds the requirement, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // must be at most 6 bytes.\n  optional bytes value = 1 [(buf.validate.field).bytes.max_len = 6];\n}\n```",
               "label": "optional",
               "type": "uint64",
               "longType": "uint64",
@@ -627,7 +627,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified\nvalues. If the field value doesn't match any of the specified values, an\nerror message is generated.\n\n```proto\nmessage MyBytes {\n  // value must in [\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"]\n  optional bytes value = 1 [(buf.validate.field).bytes.in = {\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"}];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified\nvalues. If the field value doesn't match any of the specified values, an\nerror message is generated.\n\n```proto\nmessage MyBytes {\n  // value must in [\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"]\n  optional bytes value = 1 [(buf.validate.field).bytes = { in: [\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"] }];\n}\n```",
               "label": "repeated",
               "type": "bytes",
               "longType": "bytes",
@@ -639,7 +639,7 @@
             },
             {
               "name": "not_in",
-              "description": "`not_in` requires the field value to be not equal to any of the specified\nvalues.\nIf the field value matches any of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyBytes {\n  // value must not in [\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"]\n  optional bytes value = 1 [(buf.validate.field).bytes.not_in = {\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"}];\n}\n```",
+              "description": "`not_in` requires the field value to be not equal to any of the specified\nvalues.\nIf the field value matches any of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyBytes {\n  // value must not in [\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"]\n  optional bytes value = 1 [(buf.validate.field).bytes = { not_in: [\"\\x01\\x02\", \"\\x02\\x03\", \"\\x03\\x04\"] }];\n}\n```",
               "label": "repeated",
               "type": "bytes",
               "longType": "bytes",
@@ -651,7 +651,7 @@
             },
             {
               "name": "ip",
-              "description": "`ip` ensures that the field `value` is a valid IP address (v4 or v6) in byte format.\nIf the field value doesn't meet this rule, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // value must be a valid IP address\n  optional bytes value = 1 [(buf.validate.field).bytes.ip = true];\n}\n```",
+              "description": "`ip` ensures that the field `value` is a valid IP address (v4 or v6) in byte format.\nIf the field value doesn't meet this rule, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // must be a valid IP address\n  optional bytes value = 1 [(buf.validate.field).bytes.ip = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -663,7 +663,7 @@
             },
             {
               "name": "ipv4",
-              "description": "`ipv4` ensures that the field `value` is a valid IPv4 address in byte format.\nIf the field value doesn't meet this rule, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // value must be a valid IPv4 address\n  optional bytes value = 1 [(buf.validate.field).bytes.ipv4 = true];\n}\n```",
+              "description": "`ipv4` ensures that the field `value` is a valid IPv4 address in byte format.\nIf the field value doesn't meet this rule, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // must be a valid IPv4 address\n  optional bytes value = 1 [(buf.validate.field).bytes.ipv4 = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -675,7 +675,7 @@
             },
             {
               "name": "ipv6",
-              "description": "`ipv6` ensures that the field `value` is a valid IPv6 address in byte format.\nIf the field value doesn't meet this rule, an error message is generated.\n```proto\nmessage MyBytes {\n  // value must be a valid IPv6 address\n  optional bytes value = 1 [(buf.validate.field).bytes.ipv6 = true];\n}\n```",
+              "description": "`ipv6` ensures that the field `value` is a valid IPv6 address in byte format.\nIf the field value doesn't meet this rule, an error message is generated.\n```proto\nmessage MyBytes {\n  // must be a valid IPv6 address\n  optional bytes value = 1 [(buf.validate.field).bytes.ipv6 = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -687,7 +687,7 @@
             },
             {
               "name": "uuid",
-              "description": "`uuid` ensures that the field `value` encodes the 128-bit UUID data as\ndefined by [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2).\nThe field must contain exactly 16 bytes\nrepresenting the UUID. If the field value isn't a valid UUID, an error\nmessage will be generated.\n\n```proto\nmessage MyBytes {\n  // value must be a valid UUID\n  optional bytes value = 1 [(buf.validate.field).bytes.uuid = true];\n}\n```",
+              "description": "`uuid` ensures that the field `value` is exactly 16 bytes long,\nthe size of a UUID in binary form as defined by\n[RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-4).\nOnly the length is enforced: the version and variant fields\nare not checked, and any 16 bytes are accepted.\nIf the field value doesn't meet this rule, an error message is generated.\n\n```proto\nmessage MyBytes {\n  // must be a valid UUID\n  optional bytes value = 1 [(buf.validate.field).bytes.uuid = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -735,7 +735,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyDouble {\n  // value must be less than 10.0\n  double value = 1 [(buf.validate.field).double.lt = 10.0];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyDouble {\n  // must be less than 10.0\n  double value = 1 [(buf.validate.field).double.lt = 10.0];\n}\n```",
               "label": "optional",
               "type": "double",
               "longType": "double",
@@ -747,7 +747,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified value\n(field \u003c= value). If the field value is greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyDouble {\n  // value must be less than or equal to 10.0\n  double value = 1 [(buf.validate.field).double.lte = 10.0];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified value\n(field \u003c= value). If the field value is greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyDouble {\n  // must be less than or equal to 10.0\n  double value = 1 [(buf.validate.field).double.lte = 10.0];\n}\n```",
               "label": "optional",
               "type": "double",
               "longType": "double",
@@ -759,7 +759,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or `lte`,\nthe range is reversed, and the field value must be outside the specified\nrange. If the field value doesn't meet the required conditions, an error\nmessage is generated.\n\n```proto\nmessage MyDouble {\n  // value must be greater than 5.0 [double.gt]\n  double value = 1 [(buf.validate.field).double.gt = 5.0];\n\n  // value must be greater than 5 and less than 10.0 [double.gt_lt]\n  double other_value = 2 [(buf.validate.field).double = { gt: 5.0, lt: 10.0 }];\n\n  // value must be greater than 10 or less than 5.0 [double.gt_lt_exclusive]\n  double another_value = 3 [(buf.validate.field).double = { gt: 10.0, lt: 5.0 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or `lte`,\nthe range is reversed, and the field value must be outside the specified\nrange. If the field value doesn't meet the required conditions, an error\nmessage is generated.\n\n```proto\nmessage MyDouble {\n  // must be greater than 5.0 [double.gt]\n  double value = 1 [(buf.validate.field).double.gt = 5.0];\n\n  // must be greater than 5 and less than 10.0 [double.gt_lt]\n  double other_value = 2 [(buf.validate.field).double = { gt: 5.0, lt: 10.0 }];\n\n  // must be greater than 10 or less than 5.0 [double.gt_lt_exclusive]\n  double another_value = 3 [(buf.validate.field).double = { gt: 10.0, lt: 5.0 }];\n}\n```",
               "label": "optional",
               "type": "double",
               "longType": "double",
@@ -771,7 +771,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyDouble {\n  // value must be greater than or equal to 5.0 [double.gte]\n  double value = 1 [(buf.validate.field).double.gte = 5.0];\n\n  // value must be greater than or equal to 5.0 and less than 10.0 [double.gte_lt]\n  double other_value = 2 [(buf.validate.field).double = { gte: 5.0, lt: 10.0 }];\n\n  // value must be greater than or equal to 10.0 or less than 5.0 [double.gte_lt_exclusive]\n  double another_value = 3 [(buf.validate.field).double = { gte: 10.0, lt: 5.0 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyDouble {\n  // must be greater than or equal to 5.0 [double.gte]\n  double value = 1 [(buf.validate.field).double.gte = 5.0];\n\n  // must be greater than or equal to 5.0 and less than 10.0 [double.gte_lt]\n  double other_value = 2 [(buf.validate.field).double = { gte: 5.0, lt: 10.0 }];\n\n  // must be greater than or equal to 10.0 or less than 5.0 [double.gte_lt_exclusive]\n  double another_value = 3 [(buf.validate.field).double = { gte: 10.0, lt: 5.0 }];\n}\n```",
               "label": "optional",
               "type": "double",
               "longType": "double",
@@ -783,7 +783,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyDouble {\n  // value must be in list [1.0, 2.0, 3.0]\n  double value = 1 [(buf.validate.field).double = { in: [1.0, 2.0, 3.0] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyDouble {\n  // must be in list [1.0, 2.0, 3.0]\n  double value = 1 [(buf.validate.field).double = { in: [1.0, 2.0, 3.0] }];\n}\n```",
               "label": "repeated",
               "type": "double",
               "longType": "double",
@@ -843,7 +843,7 @@
           "fields": [
             {
               "name": "const",
-              "description": "`const` dictates that the field must match the specified value of the `google.protobuf.Duration` type exactly.\nIf the field's value deviates from the specified value, an error message\nwill be generated.\n\n```proto\nmessage MyDuration {\n  // value must equal 5s\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.const = \"5s\"];\n}\n```",
+              "description": "`const` dictates that the field must match the specified value of the `google.protobuf.Duration` type exactly.\nIf the field's value deviates from the specified value, an error message\nwill be generated.\n\n```proto\nmessage MyDuration {\n  // value must equal 5s\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.const = { seconds: 5 }];\n}\n```",
               "label": "optional",
               "type": "Duration",
               "longType": "google.protobuf.Duration",
@@ -855,7 +855,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` stipulates that the field must be less than the specified value of the `google.protobuf.Duration` type,\nexclusive. If the field's value is greater than or equal to the specified\nvalue, an error message will be generated.\n\n```proto\nmessage MyDuration {\n  // value must be less than 5s\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lt = \"5s\"];\n}\n```",
+              "description": "`lt` stipulates that the field must be less than the specified value of the `google.protobuf.Duration` type,\nexclusive. If the field's value is greater than or equal to the specified\nvalue, an error message will be generated.\n\n```proto\nmessage MyDuration {\n  // must be less than 5s\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lt = { seconds: 5 }];\n}\n```",
               "label": "optional",
               "type": "Duration",
               "longType": "google.protobuf.Duration",
@@ -867,7 +867,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` indicates that the field must be less than or equal to the specified\nvalue of the `google.protobuf.Duration` type, inclusive. If the field's value is greater than the specified value,\nan error message will be generated.\n\n```proto\nmessage MyDuration {\n  // value must be less than or equal to 10s\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lte = \"10s\"];\n}\n```",
+              "description": "`lte` indicates that the field must be less than or equal to the specified\nvalue of the `google.protobuf.Duration` type, inclusive. If the field's value is greater than the specified value,\nan error message will be generated.\n\n```proto\nmessage MyDuration {\n  // must be less than or equal to 10s\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lte = { seconds: 10 }];\n}\n```",
               "label": "optional",
               "type": "Duration",
               "longType": "google.protobuf.Duration",
@@ -903,7 +903,7 @@
             },
             {
               "name": "in",
-              "description": "`in` asserts that the field must be equal to one of the specified values of the `google.protobuf.Duration` type.\nIf the field's value doesn't correspond to any of the specified values,\nan error message will be generated.\n\n```proto\nmessage MyDuration {\n  // value must be in list [1s, 2s, 3s]\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.in = [\"1s\", \"2s\", \"3s\"]];\n}\n```",
+              "description": "`in` asserts that the field must be equal to one of the specified values of the `google.protobuf.Duration` type.\nIf the field's value doesn't correspond to any of the specified values,\nan error message will be generated.\n\n```proto\nmessage MyDuration {\n  // must be in list [1s, 2s, 3s]\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration = {\n    in: [{ seconds: 1 }, { seconds: 2 }, { seconds: 3 }]\n  }];\n}\n```",
               "label": "repeated",
               "type": "Duration",
               "longType": "google.protobuf.Duration",
@@ -915,7 +915,7 @@
             },
             {
               "name": "not_in",
-              "description": "`not_in` denotes that the field must not be equal to\nany of the specified values of the `google.protobuf.Duration` type.\nIf the field's value matches any of these values, an error message will be\ngenerated.\n\n```proto\nmessage MyDuration {\n  // value must not be in list [1s, 2s, 3s]\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.not_in = [\"1s\", \"2s\", \"3s\"]];\n}\n```",
+              "description": "`not_in` denotes that the field must not be equal to\nany of the specified values of the `google.protobuf.Duration` type.\nIf the field's value matches any of these values, an error message will be\ngenerated.\n\n```proto\nmessage MyDuration {\n  // value must not be in list [1s, 2s, 3s]\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration = {\n    not_in: [{ seconds: 1 }, { seconds: 2 }, { seconds: 3 }]\n  }];\n}\n```",
               "label": "repeated",
               "type": "Duration",
               "longType": "google.protobuf.Duration",
@@ -927,7 +927,7 @@
             },
             {
               "name": "example",
-              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyDuration {\n  google.protobuf.Duration value = 1 [\n    (buf.validate.field).duration.example = { seconds: 1 },\n    (buf.validate.field).duration.example = { seconds: 2 },\n  ];\n}\n```",
+              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyDuration {\n  google.protobuf.Duration value = 1 [\n    (buf.validate.field).duration.example = { seconds: 1 },\n    (buf.validate.field).duration.example = { seconds: 2 }\n  ];\n}\n```",
               "label": "repeated",
               "type": "Duration",
               "longType": "google.protobuf.Duration",
@@ -999,7 +999,7 @@
             },
             {
               "name": "example",
-              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nenum MyEnum {\n  MY_ENUM_UNSPECIFIED = 0;\n  MY_ENUM_VALUE1 = 1;\n  MY_ENUM_VALUE2 = 2;\n}\n\nmessage MyMessage {\n    (buf.validate.field).enum.example = 1,\n    (buf.validate.field).enum.example = 2\n}\n```",
+              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nenum MyEnum {\n  MY_ENUM_UNSPECIFIED = 0;\n  MY_ENUM_VALUE1 = 1;\n  MY_ENUM_VALUE2 = 2;\n}\n\nmessage MyMessage {\n  MyEnum value = 1 [\n    (buf.validate.field).enum.example = 1,\n    (buf.validate.field).enum.example = 2\n  ];\n}\n```",
               "label": "repeated",
               "type": "int32",
               "longType": "int32",
@@ -1059,7 +1059,7 @@
             },
             {
               "name": "example",
-              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyFieldMask {\n  google.protobuf.FieldMask value = 1 [\n    (buf.validate.field).field_mask.example = { paths: [\"a\", \"b\"] },\n    (buf.validate.field).field_mask.example = { paths: [\"c.a\", \"d\"] },\n  ];\n}\n```",
+              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyFieldMask {\n  google.protobuf.FieldMask value = 1 [\n    (buf.validate.field).field_mask.example = { paths: [\"a\", \"b\"] },\n    (buf.validate.field).field_mask.example = { paths: [\"c.a\", \"d\"] }\n  ];\n}\n```",
               "label": "repeated",
               "type": "FieldMask",
               "longType": "google.protobuf.FieldMask",
@@ -1239,7 +1239,7 @@
           "fields": [
             {
               "name": "cel_expression",
-              "description": "`cel_expression` is a repeated field CEL expressions. Each expression specifies a validation\nrule to be applied to this message. These rules are written in Common Expression Language (CEL) syntax.\n\nThis is a simplified form of the `cel` Rule field, where only `expression` is set. This allows for\nsimpler syntax when defining CEL Rules where `id` and `message` derived from the `expression`. `id` will\nbe same as the `expression`.\n\nFor more information, [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `value` must be greater than 42.\n  optional int32 value = 1 [(buf.validate.field).cel_expression = \"this \u003e 42\"];\n}\n```",
+              "description": "`cel_expression` is a repeated field CEL expressions. Each expression specifies a validation\nrule to be applied to this message. These rules are written in Common Expression Language (CEL) syntax.\n\nThis is a simplified form of the `cel` Rule field, where only `expression` is set. This allows for\nsimpler syntax when defining CEL Rules where `id` and `message` derived from the `expression`. `id` will\nbe same as the `expression`.\n\nFor more information, [see our documentation](https://protovalidate.com/schemas/custom-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `value` must be greater than 42.\n  optional int32 value = 1 [(buf.validate.field).cel_expression = \"this \u003e 42\"];\n}\n```",
               "label": "repeated",
               "type": "string",
               "longType": "string",
@@ -1251,7 +1251,7 @@
             },
             {
               "name": "cel",
-              "description": "`cel` is a repeated field used to represent a textual expression\nin the Common Expression Language (CEL) syntax. For more information,\n[see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `value` must be greater than 42.\n  optional int32 value = 1 [(buf.validate.field).cel = {\n    id: \"my_message.value\",\n    message: \"value must be greater than 42\",\n    expression: \"this \u003e 42\",\n  }];\n}\n```",
+              "description": "`cel` is a repeated field used to represent a textual expression\nin the Common Expression Language (CEL) syntax. For more information,\n[see our documentation](https://protovalidate.com/schemas/custom-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `value` must be greater than 42.\n  optional int32 value = 1 [(buf.validate.field).cel = {\n    id: \"my_message.value\",\n    message: \"must be greater than 42\",\n    expression: \"this \u003e 42\",\n  }];\n}\n```",
               "label": "repeated",
               "type": "Rule",
               "longType": "Rule",
@@ -1575,7 +1575,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // value must be less than 10\n  fixed32 value = 1 [(buf.validate.field).fixed32.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // must be less than 10\n  fixed32 value = 1 [(buf.validate.field).fixed32.lt = 10];\n}\n```",
               "label": "optional",
               "type": "fixed32",
               "longType": "fixed32",
@@ -1587,7 +1587,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // value must be less than or equal to 10\n  fixed32 value = 1 [(buf.validate.field).fixed32.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // must be less than or equal to 10\n  fixed32 value = 1 [(buf.validate.field).fixed32.lte = 10];\n}\n```",
               "label": "optional",
               "type": "fixed32",
               "longType": "fixed32",
@@ -1599,7 +1599,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // value must be greater than 5 [fixed32.gt]\n  fixed32 value = 1 [(buf.validate.field).fixed32.gt = 5];\n\n  // value must be greater than 5 and less than 10 [fixed32.gt_lt]\n  fixed32 other_value = 2 [(buf.validate.field).fixed32 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [fixed32.gt_lt_exclusive]\n  fixed32 another_value = 3 [(buf.validate.field).fixed32 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // must be greater than 5 [fixed32.gt]\n  fixed32 value = 1 [(buf.validate.field).fixed32.gt = 5];\n\n  // must be greater than 5 and less than 10 [fixed32.gt_lt]\n  fixed32 other_value = 2 [(buf.validate.field).fixed32 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [fixed32.gt_lt_exclusive]\n  fixed32 another_value = 3 [(buf.validate.field).fixed32 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "fixed32",
               "longType": "fixed32",
@@ -1611,7 +1611,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // value must be greater than or equal to 5 [fixed32.gte]\n  fixed32 value = 1 [(buf.validate.field).fixed32.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [fixed32.gte_lt]\n  fixed32 other_value = 2 [(buf.validate.field).fixed32 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [fixed32.gte_lt_exclusive]\n  fixed32 another_value = 3 [(buf.validate.field).fixed32 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed32 {\n  // must be greater than or equal to 5 [fixed32.gte]\n  fixed32 value = 1 [(buf.validate.field).fixed32.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [fixed32.gte_lt]\n  fixed32 other_value = 2 [(buf.validate.field).fixed32 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [fixed32.gte_lt_exclusive]\n  fixed32 another_value = 3 [(buf.validate.field).fixed32 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "fixed32",
               "longType": "fixed32",
@@ -1623,7 +1623,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message\nis generated.\n\n```proto\nmessage MyFixed32 {\n  // value must be in list [1, 2, 3]\n  fixed32 value = 1 [(buf.validate.field).fixed32 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message\nis generated.\n\n```proto\nmessage MyFixed32 {\n  // must be in list [1, 2, 3]\n  fixed32 value = 1 [(buf.validate.field).fixed32 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "fixed32",
               "longType": "fixed32",
@@ -1683,7 +1683,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // value must be less than 10\n  fixed64 value = 1 [(buf.validate.field).fixed64.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // must be less than 10\n  fixed64 value = 1 [(buf.validate.field).fixed64.lt = 10];\n}\n```",
               "label": "optional",
               "type": "fixed64",
               "longType": "fixed64",
@@ -1695,7 +1695,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // value must be less than or equal to 10\n  fixed64 value = 1 [(buf.validate.field).fixed64.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // must be less than or equal to 10\n  fixed64 value = 1 [(buf.validate.field).fixed64.lte = 10];\n}\n```",
               "label": "optional",
               "type": "fixed64",
               "longType": "fixed64",
@@ -1707,7 +1707,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // value must be greater than 5 [fixed64.gt]\n  fixed64 value = 1 [(buf.validate.field).fixed64.gt = 5];\n\n  // value must be greater than 5 and less than 10 [fixed64.gt_lt]\n  fixed64 other_value = 2 [(buf.validate.field).fixed64 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [fixed64.gt_lt_exclusive]\n  fixed64 another_value = 3 [(buf.validate.field).fixed64 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // must be greater than 5 [fixed64.gt]\n  fixed64 value = 1 [(buf.validate.field).fixed64.gt = 5];\n\n  // must be greater than 5 and less than 10 [fixed64.gt_lt]\n  fixed64 other_value = 2 [(buf.validate.field).fixed64 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [fixed64.gt_lt_exclusive]\n  fixed64 another_value = 3 [(buf.validate.field).fixed64 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "fixed64",
               "longType": "fixed64",
@@ -1719,7 +1719,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // value must be greater than or equal to 5 [fixed64.gte]\n  fixed64 value = 1 [(buf.validate.field).fixed64.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [fixed64.gte_lt]\n  fixed64 other_value = 2 [(buf.validate.field).fixed64 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [fixed64.gte_lt_exclusive]\n  fixed64 another_value = 3 [(buf.validate.field).fixed64 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFixed64 {\n  // must be greater than or equal to 5 [fixed64.gte]\n  fixed64 value = 1 [(buf.validate.field).fixed64.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [fixed64.gte_lt]\n  fixed64 other_value = 2 [(buf.validate.field).fixed64 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [fixed64.gte_lt_exclusive]\n  fixed64 another_value = 3 [(buf.validate.field).fixed64 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "fixed64",
               "longType": "fixed64",
@@ -1731,7 +1731,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyFixed64 {\n  // value must be in list [1, 2, 3]\n  fixed64 value = 1 [(buf.validate.field).fixed64 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyFixed64 {\n  // must be in list [1, 2, 3]\n  fixed64 value = 1 [(buf.validate.field).fixed64 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "fixed64",
               "longType": "fixed64",
@@ -1791,7 +1791,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyFloat {\n  // value must be less than 10.0\n  float value = 1 [(buf.validate.field).float.lt = 10.0];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyFloat {\n  // must be less than 10.0\n  float value = 1 [(buf.validate.field).float.lt = 10.0];\n}\n```",
               "label": "optional",
               "type": "float",
               "longType": "float",
@@ -1803,7 +1803,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyFloat {\n  // value must be less than or equal to 10.0\n  float value = 1 [(buf.validate.field).float.lte = 10.0];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyFloat {\n  // must be less than or equal to 10.0\n  float value = 1 [(buf.validate.field).float.lte = 10.0];\n}\n```",
               "label": "optional",
               "type": "float",
               "longType": "float",
@@ -1815,7 +1815,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFloat {\n  // value must be greater than 5.0 [float.gt]\n  float value = 1 [(buf.validate.field).float.gt = 5.0];\n\n  // value must be greater than 5 and less than 10.0 [float.gt_lt]\n  float other_value = 2 [(buf.validate.field).float = { gt: 5.0, lt: 10.0 }];\n\n  // value must be greater than 10 or less than 5.0 [float.gt_lt_exclusive]\n  float another_value = 3 [(buf.validate.field).float = { gt: 10.0, lt: 5.0 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFloat {\n  // must be greater than 5.0 [float.gt]\n  float value = 1 [(buf.validate.field).float.gt = 5.0];\n\n  // must be greater than 5 and less than 10.0 [float.gt_lt]\n  float other_value = 2 [(buf.validate.field).float = { gt: 5.0, lt: 10.0 }];\n\n  // must be greater than 10 or less than 5.0 [float.gt_lt_exclusive]\n  float another_value = 3 [(buf.validate.field).float = { gt: 10.0, lt: 5.0 }];\n}\n```",
               "label": "optional",
               "type": "float",
               "longType": "float",
@@ -1827,7 +1827,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFloat {\n  // value must be greater than or equal to 5.0 [float.gte]\n  float value = 1 [(buf.validate.field).float.gte = 5.0];\n\n  // value must be greater than or equal to 5.0 and less than 10.0 [float.gte_lt]\n  float other_value = 2 [(buf.validate.field).float = { gte: 5.0, lt: 10.0 }];\n\n  // value must be greater than or equal to 10.0 or less than 5.0 [float.gte_lt_exclusive]\n  float another_value = 3 [(buf.validate.field).float = { gte: 10.0, lt: 5.0 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyFloat {\n  // must be greater than or equal to 5.0 [float.gte]\n  float value = 1 [(buf.validate.field).float.gte = 5.0];\n\n  // must be greater than or equal to 5.0 and less than 10.0 [float.gte_lt]\n  float other_value = 2 [(buf.validate.field).float = { gte: 5.0, lt: 10.0 }];\n\n  // must be greater than or equal to 10.0 or less than 5.0 [float.gte_lt_exclusive]\n  float another_value = 3 [(buf.validate.field).float = { gte: 10.0, lt: 5.0 }];\n}\n```",
               "label": "optional",
               "type": "float",
               "longType": "float",
@@ -1839,7 +1839,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message\nis generated.\n\n```proto\nmessage MyFloat {\n  // value must be in list [1.0, 2.0, 3.0]\n  float value = 1 [(buf.validate.field).float = { in: [1.0, 2.0, 3.0] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message\nis generated.\n\n```proto\nmessage MyFloat {\n  // must be in list [1.0, 2.0, 3.0]\n  float value = 1 [(buf.validate.field).float = { in: [1.0, 2.0, 3.0] }];\n}\n```",
               "label": "repeated",
               "type": "float",
               "longType": "float",
@@ -1851,7 +1851,7 @@
             },
             {
               "name": "not_in",
-              "description": "`in` requires the field value to not be equal to any of the specified\nvalues. If the field value is one of the specified values, an error\nmessage is generated.\n\n```proto\nmessage MyFloat {\n  // value must not be in list [1.0, 2.0, 3.0]\n  float value = 1 [(buf.validate.field).float = { not_in: [1.0, 2.0, 3.0] }];\n}\n```",
+              "description": "`not_in` requires the field value to not be equal to any of the specified\nvalues. If the field value is one of the specified values, an error\nmessage is generated.\n\n```proto\nmessage MyFloat {\n  // value must not be in list [1.0, 2.0, 3.0]\n  float value = 1 [(buf.validate.field).float = { not_in: [1.0, 2.0, 3.0] }];\n}\n```",
               "label": "repeated",
               "type": "float",
               "longType": "float",
@@ -1911,7 +1911,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field\n\u003c value). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyInt32 {\n  // value must be less than 10\n  int32 value = 1 [(buf.validate.field).int32.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field\n\u003c value). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyInt32 {\n  // must be less than 10\n  int32 value = 1 [(buf.validate.field).int32.lt = 10];\n}\n```",
               "label": "optional",
               "type": "int32",
               "longType": "int32",
@@ -1923,7 +1923,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyInt32 {\n  // value must be less than or equal to 10\n  int32 value = 1 [(buf.validate.field).int32.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyInt32 {\n  // must be less than or equal to 10\n  int32 value = 1 [(buf.validate.field).int32.lte = 10];\n}\n```",
               "label": "optional",
               "type": "int32",
               "longType": "int32",
@@ -1935,7 +1935,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt32 {\n  // value must be greater than 5 [int32.gt]\n  int32 value = 1 [(buf.validate.field).int32.gt = 5];\n\n  // value must be greater than 5 and less than 10 [int32.gt_lt]\n  int32 other_value = 2 [(buf.validate.field).int32 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [int32.gt_lt_exclusive]\n  int32 another_value = 3 [(buf.validate.field).int32 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt32 {\n  // must be greater than 5 [int32.gt]\n  int32 value = 1 [(buf.validate.field).int32.gt = 5];\n\n  // must be greater than 5 and less than 10 [int32.gt_lt]\n  int32 other_value = 2 [(buf.validate.field).int32 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [int32.gt_lt_exclusive]\n  int32 another_value = 3 [(buf.validate.field).int32 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "int32",
               "longType": "int32",
@@ -1947,7 +1947,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified value\n(exclusive). If the value of `gte` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt32 {\n  // value must be greater than or equal to 5 [int32.gte]\n  int32 value = 1 [(buf.validate.field).int32.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [int32.gte_lt]\n  int32 other_value = 2 [(buf.validate.field).int32 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [int32.gte_lt_exclusive]\n  int32 another_value = 3 [(buf.validate.field).int32 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified value\n(exclusive). If the value of `gte` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt32 {\n  // must be greater than or equal to 5 [int32.gte]\n  int32 value = 1 [(buf.validate.field).int32.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [int32.gte_lt]\n  int32 other_value = 2 [(buf.validate.field).int32 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [int32.gte_lt_exclusive]\n  int32 another_value = 3 [(buf.validate.field).int32 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "int32",
               "longType": "int32",
@@ -1959,7 +1959,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyInt32 {\n  // value must be in list [1, 2, 3]\n  int32 value = 1 [(buf.validate.field).int32 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyInt32 {\n  // must be in list [1, 2, 3]\n  int32 value = 1 [(buf.validate.field).int32 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "int32",
               "longType": "int32",
@@ -2019,7 +2019,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyInt64 {\n  // value must be less than 10\n  int64 value = 1 [(buf.validate.field).int64.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyInt64 {\n  // must be less than 10\n  int64 value = 1 [(buf.validate.field).int64.lt = 10];\n}\n```",
               "label": "optional",
               "type": "int64",
               "longType": "int64",
@@ -2031,7 +2031,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyInt64 {\n  // value must be less than or equal to 10\n  int64 value = 1 [(buf.validate.field).int64.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyInt64 {\n  // must be less than or equal to 10\n  int64 value = 1 [(buf.validate.field).int64.lte = 10];\n}\n```",
               "label": "optional",
               "type": "int64",
               "longType": "int64",
@@ -2043,7 +2043,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt64 {\n  // value must be greater than 5 [int64.gt]\n  int64 value = 1 [(buf.validate.field).int64.gt = 5];\n\n  // value must be greater than 5 and less than 10 [int64.gt_lt]\n  int64 other_value = 2 [(buf.validate.field).int64 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [int64.gt_lt_exclusive]\n  int64 another_value = 3 [(buf.validate.field).int64 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt64 {\n  // must be greater than 5 [int64.gt]\n  int64 value = 1 [(buf.validate.field).int64.gt = 5];\n\n  // must be greater than 5 and less than 10 [int64.gt_lt]\n  int64 other_value = 2 [(buf.validate.field).int64 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [int64.gt_lt_exclusive]\n  int64 another_value = 3 [(buf.validate.field).int64 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "int64",
               "longType": "int64",
@@ -2055,7 +2055,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt64 {\n  // value must be greater than or equal to 5 [int64.gte]\n  int64 value = 1 [(buf.validate.field).int64.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [int64.gte_lt]\n  int64 other_value = 2 [(buf.validate.field).int64 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [int64.gte_lt_exclusive]\n  int64 another_value = 3 [(buf.validate.field).int64 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyInt64 {\n  // must be greater than or equal to 5 [int64.gte]\n  int64 value = 1 [(buf.validate.field).int64.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [int64.gte_lt]\n  int64 other_value = 2 [(buf.validate.field).int64 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [int64.gte_lt_exclusive]\n  int64 another_value = 3 [(buf.validate.field).int64 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "int64",
               "longType": "int64",
@@ -2067,7 +2067,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyInt64 {\n  // value must be in list [1, 2, 3]\n  int64 value = 1 [(buf.validate.field).int64 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyInt64 {\n  // must be in list [1, 2, 3]\n  int64 value = 1 [(buf.validate.field).int64 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "int64",
               "longType": "int64",
@@ -2211,7 +2211,7 @@
           "fields": [
             {
               "name": "cel_expression",
-              "description": "`cel_expression` is a repeated field CEL expressions. Each expression specifies a validation\nrule to be applied to this message. These rules are written in Common Expression Language (CEL) syntax.\n\nThis is a simplified form of the `cel` Rule field, where only `expression` is set. This allows for\nsimpler syntax when defining CEL Rules where `id` and `message` derived from the `expression`. `id` will\nbe same as the `expression`.\n\nFor more information, [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `foo` must be greater than 42.\n  option (buf.validate.message).cel_expression = \"this.foo \u003e 42\";\n  // The field `foo` must be less than 84.\n  option (buf.validate.message).cel_expression = \"this.foo \u003c 84\";\n  optional int32 foo = 1;\n}\n```",
+              "description": "`cel_expression` is a repeated field CEL expressions. Each expression specifies a validation\nrule to be applied to this message. These rules are written in Common Expression Language (CEL) syntax.\n\nThis is a simplified form of the `cel` Rule field, where only `expression` is set. This allows for\nsimpler syntax when defining CEL Rules where `id` and `message` derived from the `expression`. `id` will\nbe same as the `expression`.\n\nFor more information, [see our documentation](https://protovalidate.com/schemas/custom-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `foo` must be greater than 42.\n  option (buf.validate.message).cel_expression = \"this.foo \u003e 42\";\n  // The field `foo` must be less than 84.\n  option (buf.validate.message).cel_expression = \"this.foo \u003c 84\";\n  optional int32 foo = 1;\n}\n```",
               "label": "repeated",
               "type": "string",
               "longType": "string",
@@ -2223,7 +2223,7 @@
             },
             {
               "name": "cel",
-              "description": "`cel` is a repeated field of type Rule. Each Rule specifies a validation rule to be applied to this message.\nThese rules are written in Common Expression Language (CEL) syntax. For more information,\n[see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).\n\n\n```proto\nmessage MyMessage {\n  // The field `foo` must be greater than 42.\n  option (buf.validate.message).cel = {\n    id: \"my_message.value\",\n    message: \"value must be greater than 42\",\n    expression: \"this.foo \u003e 42\",\n  };\n  optional int32 foo = 1;\n}\n```",
+              "description": "`cel` is a repeated field of type Rule. Each Rule specifies a validation rule to be applied to this message.\nThese rules are written in Common Expression Language (CEL) syntax. For more information,\n[see our documentation](https://protovalidate.com/schemas/custom-rules/).\n\n\n```proto\nmessage MyMessage {\n  // The field `foo` must be greater than 42.\n  option (buf.validate.message).cel = {\n    id: \"my_message.value\",\n    message: \"must be greater than 42\",\n    expression: \"this.foo \u003e 42\",\n  };\n  optional int32 foo = 1;\n}\n```",
               "label": "repeated",
               "type": "Rule",
               "longType": "Rule",
@@ -2283,7 +2283,7 @@
           "fields": [
             {
               "name": "cel",
-              "description": "`cel` is a repeated field used to represent a textual expression\nin the Common Expression Language (CEL) syntax. For more information,\n[see our documentation](https://buf.build/docs/protovalidate/schemas/predefined-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `value` must be greater than 42.\n  optional int32 value = 1 [(buf.validate.predefined).cel = {\n    id: \"my_message.value\",\n    message: \"value must be greater than 42\",\n    expression: \"this \u003e 42\",\n  }];\n}\n```",
+              "description": "`cel` is a repeated field used to represent a textual expression\nin the Common Expression Language (CEL) syntax. For more information,\n[see our documentation](https://protovalidate.com/schemas/predefined-rules/).\n\n```proto\nmessage MyMessage {\n  // The field `value` must be greater than 42.\n  optional int32 value = 1 [(buf.validate.predefined).cel = {\n    id: \"my_message.value\",\n    message: \"must be greater than 42\",\n    expression: \"this \u003e 42\",\n  }];\n}\n```",
               "label": "repeated",
               "type": "Rule",
               "longType": "Rule",
@@ -2359,7 +2359,7 @@
           "name": "Rule",
           "longName": "Rule",
           "fullName": "buf.validate.Rule",
-          "description": "`Rule` represents a validation rule written in the Common Expression\nLanguage (CEL) syntax. Each Rule includes a unique identifier, an\noptional error message, and the CEL expression to evaluate. For more\ninformation, [see our documentation](https://buf.build/docs/protovalidate/schemas/custom-rules/).\n\n```proto\nmessage Foo {\n  option (buf.validate.message).cel = {\n    id: \"foo.bar\"\n    message: \"bar must be greater than 0\"\n    expression: \"this.bar \u003e 0\"\n  };\n  int32 bar = 1;\n}\n```",
+          "description": "`Rule` represents a validation rule written in the Common Expression\nLanguage (CEL) syntax. Each Rule includes a unique identifier, an\noptional error message, and the CEL expression to evaluate. For more\ninformation, [see our documentation](https://protovalidate.com/schemas/custom-rules/).\n\n```proto\nmessage Foo {\n  option (buf.validate.message).cel = {\n    id: \"foo.bar\"\n    message: \"bar must be greater than 0\"\n    expression: \"this.bar \u003e 0\"\n  };\n  int32 bar = 1;\n}\n```",
           "hasExtensions": false,
           "hasFields": true,
           "hasOneofs": false,
@@ -2427,7 +2427,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // value must be less than 10\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // must be less than 10\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.lt = 10];\n}\n```",
               "label": "optional",
               "type": "sfixed32",
               "longType": "sfixed32",
@@ -2439,7 +2439,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // value must be less than or equal to 10\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // must be less than or equal to 10\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.lte = 10];\n}\n```",
               "label": "optional",
               "type": "sfixed32",
               "longType": "sfixed32",
@@ -2451,7 +2451,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // value must be greater than 5 [sfixed32.gt]\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.gt = 5];\n\n  // value must be greater than 5 and less than 10 [sfixed32.gt_lt]\n  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [sfixed32.gt_lt_exclusive]\n  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // must be greater than 5 [sfixed32.gt]\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.gt = 5];\n\n  // must be greater than 5 and less than 10 [sfixed32.gt_lt]\n  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [sfixed32.gt_lt_exclusive]\n  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sfixed32",
               "longType": "sfixed32",
@@ -2463,7 +2463,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // value must be greater than or equal to 5 [sfixed32.gte]\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [sfixed32.gte_lt]\n  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [sfixed32.gte_lt_exclusive]\n  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed32 {\n  // must be greater than or equal to 5 [sfixed32.gte]\n  sfixed32 value = 1 [(buf.validate.field).sfixed32.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [sfixed32.gte_lt]\n  sfixed32 other_value = 2 [(buf.validate.field).sfixed32 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [sfixed32.gte_lt_exclusive]\n  sfixed32 another_value = 3 [(buf.validate.field).sfixed32 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sfixed32",
               "longType": "sfixed32",
@@ -2475,7 +2475,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MySFixed32 {\n  // value must be in list [1, 2, 3]\n  sfixed32 value = 1 [(buf.validate.field).sfixed32 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MySFixed32 {\n  // must be in list [1, 2, 3]\n  sfixed32 value = 1 [(buf.validate.field).sfixed32 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "sfixed32",
               "longType": "sfixed32",
@@ -2535,7 +2535,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // value must be less than 10\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // must be less than 10\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.lt = 10];\n}\n```",
               "label": "optional",
               "type": "sfixed64",
               "longType": "sfixed64",
@@ -2547,7 +2547,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // value must be less than or equal to 10\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // must be less than or equal to 10\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.lte = 10];\n}\n```",
               "label": "optional",
               "type": "sfixed64",
               "longType": "sfixed64",
@@ -2559,7 +2559,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // value must be greater than 5 [sfixed64.gt]\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.gt = 5];\n\n  // value must be greater than 5 and less than 10 [sfixed64.gt_lt]\n  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [sfixed64.gt_lt_exclusive]\n  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // must be greater than 5 [sfixed64.gt]\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.gt = 5];\n\n  // must be greater than 5 and less than 10 [sfixed64.gt_lt]\n  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [sfixed64.gt_lt_exclusive]\n  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sfixed64",
               "longType": "sfixed64",
@@ -2571,7 +2571,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // value must be greater than or equal to 5 [sfixed64.gte]\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [sfixed64.gte_lt]\n  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [sfixed64.gte_lt_exclusive]\n  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySFixed64 {\n  // must be greater than or equal to 5 [sfixed64.gte]\n  sfixed64 value = 1 [(buf.validate.field).sfixed64.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [sfixed64.gte_lt]\n  sfixed64 other_value = 2 [(buf.validate.field).sfixed64 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [sfixed64.gte_lt_exclusive]\n  sfixed64 another_value = 3 [(buf.validate.field).sfixed64 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sfixed64",
               "longType": "sfixed64",
@@ -2583,7 +2583,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MySFixed64 {\n  // value must be in list [1, 2, 3]\n  sfixed64 value = 1 [(buf.validate.field).sfixed64 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MySFixed64 {\n  // must be in list [1, 2, 3]\n  sfixed64 value = 1 [(buf.validate.field).sfixed64 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "sfixed64",
               "longType": "sfixed64",
@@ -2643,7 +2643,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field\n\u003c value). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt32 {\n  // value must be less than 10\n  sint32 value = 1 [(buf.validate.field).sint32.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field\n\u003c value). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt32 {\n  // must be less than 10\n  sint32 value = 1 [(buf.validate.field).sint32.lt = 10];\n}\n```",
               "label": "optional",
               "type": "sint32",
               "longType": "sint32",
@@ -2655,7 +2655,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt32 {\n  // value must be less than or equal to 10\n  sint32 value = 1 [(buf.validate.field).sint32.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt32 {\n  // must be less than or equal to 10\n  sint32 value = 1 [(buf.validate.field).sint32.lte = 10];\n}\n```",
               "label": "optional",
               "type": "sint32",
               "longType": "sint32",
@@ -2667,7 +2667,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt32 {\n  // value must be greater than 5 [sint32.gt]\n  sint32 value = 1 [(buf.validate.field).sint32.gt = 5];\n\n  // value must be greater than 5 and less than 10 [sint32.gt_lt]\n  sint32 other_value = 2 [(buf.validate.field).sint32 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [sint32.gt_lt_exclusive]\n  sint32 another_value = 3 [(buf.validate.field).sint32 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt32 {\n  // must be greater than 5 [sint32.gt]\n  sint32 value = 1 [(buf.validate.field).sint32.gt = 5];\n\n  // must be greater than 5 and less than 10 [sint32.gt_lt]\n  sint32 other_value = 2 [(buf.validate.field).sint32 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [sint32.gt_lt_exclusive]\n  sint32 another_value = 3 [(buf.validate.field).sint32 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sint32",
               "longType": "sint32",
@@ -2679,7 +2679,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt32 {\n // value must be greater than or equal to 5 [sint32.gte]\n sint32 value = 1 [(buf.validate.field).sint32.gte = 5];\n\n // value must be greater than or equal to 5 and less than 10 [sint32.gte_lt]\n sint32 other_value = 2 [(buf.validate.field).sint32 = { gte: 5, lt: 10 }];\n\n // value must be greater than or equal to 10 or less than 5 [sint32.gte_lt_exclusive]\n sint32 another_value = 3 [(buf.validate.field).sint32 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt32 {\n // must be greater than or equal to 5 [sint32.gte]\n sint32 value = 1 [(buf.validate.field).sint32.gte = 5];\n\n // must be greater than or equal to 5 and less than 10 [sint32.gte_lt]\n sint32 other_value = 2 [(buf.validate.field).sint32 = { gte: 5, lt: 10 }];\n\n // must be greater than or equal to 10 or less than 5 [sint32.gte_lt_exclusive]\n sint32 another_value = 3 [(buf.validate.field).sint32 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sint32",
               "longType": "sint32",
@@ -2691,7 +2691,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MySInt32 {\n  // value must be in list [1, 2, 3]\n  sint32 value = 1 [(buf.validate.field).sint32 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MySInt32 {\n  // must be in list [1, 2, 3]\n  sint32 value = 1 [(buf.validate.field).sint32 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "sint32",
               "longType": "sint32",
@@ -2751,7 +2751,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field\n\u003c value). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt64 {\n  // value must be less than 10\n  sint64 value = 1 [(buf.validate.field).sint64.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field\n\u003c value). If the field value is equal to or greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt64 {\n  // must be less than 10\n  sint64 value = 1 [(buf.validate.field).sint64.lt = 10];\n}\n```",
               "label": "optional",
               "type": "sint64",
               "longType": "sint64",
@@ -2763,7 +2763,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt64 {\n  // value must be less than or equal to 10\n  sint64 value = 1 [(buf.validate.field).sint64.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MySInt64 {\n  // must be less than or equal to 10\n  sint64 value = 1 [(buf.validate.field).sint64.lte = 10];\n}\n```",
               "label": "optional",
               "type": "sint64",
               "longType": "sint64",
@@ -2775,7 +2775,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt64 {\n  // value must be greater than 5 [sint64.gt]\n  sint64 value = 1 [(buf.validate.field).sint64.gt = 5];\n\n  // value must be greater than 5 and less than 10 [sint64.gt_lt]\n  sint64 other_value = 2 [(buf.validate.field).sint64 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [sint64.gt_lt_exclusive]\n  sint64 another_value = 3 [(buf.validate.field).sint64 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt64 {\n  // must be greater than 5 [sint64.gt]\n  sint64 value = 1 [(buf.validate.field).sint64.gt = 5];\n\n  // must be greater than 5 and less than 10 [sint64.gt_lt]\n  sint64 other_value = 2 [(buf.validate.field).sint64 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [sint64.gt_lt_exclusive]\n  sint64 another_value = 3 [(buf.validate.field).sint64 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sint64",
               "longType": "sint64",
@@ -2787,7 +2787,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt64 {\n  // value must be greater than or equal to 5 [sint64.gte]\n  sint64 value = 1 [(buf.validate.field).sint64.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [sint64.gte_lt]\n  sint64 other_value = 2 [(buf.validate.field).sint64 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [sint64.gte_lt_exclusive]\n  sint64 another_value = 3 [(buf.validate.field).sint64 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MySInt64 {\n  // must be greater than or equal to 5 [sint64.gte]\n  sint64 value = 1 [(buf.validate.field).sint64.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [sint64.gte_lt]\n  sint64 other_value = 2 [(buf.validate.field).sint64 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [sint64.gte_lt_exclusive]\n  sint64 another_value = 3 [(buf.validate.field).sint64 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "sint64",
               "longType": "sint64",
@@ -2799,7 +2799,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message\nis generated.\n\n```proto\nmessage MySInt64 {\n  // value must be in list [1, 2, 3]\n  sint64 value = 1 [(buf.validate.field).sint64 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message\nis generated.\n\n```proto\nmessage MySInt64 {\n  // must be in list [1, 2, 3]\n  sint64 value = 1 [(buf.validate.field).sint64 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "sint64",
               "longType": "sint64",
@@ -2991,7 +2991,7 @@
             },
             {
               "name": "in",
-              "description": "`in` specifies that the field value must be equal to one of the specified\nvalues. If the field value isn't one of the specified values, an error\nmessage will be generated.\n\n```proto\nmessage MyString {\n  // value must be in list [\"apple\", \"banana\"]\n  string value = 1 [(buf.validate.field).string.in = \"apple\", (buf.validate.field).string.in = \"banana\"];\n}\n```",
+              "description": "`in` specifies that the field value must be equal to one of the specified\nvalues. If the field value isn't one of the specified values, an error\nmessage will be generated.\n\n```proto\nmessage MyString {\n  // must be in list [\"apple\", \"banana\"]\n  string value = 1 [(buf.validate.field).string = { in: [\"apple\", \"banana\"] }];\n}\n```",
               "label": "repeated",
               "type": "string",
               "longType": "string",
@@ -3003,7 +3003,7 @@
             },
             {
               "name": "not_in",
-              "description": "`not_in` specifies that the field value cannot be equal to any\nof the specified values. If the field value is one of the specified values,\nan error message will be generated.\n```proto\nmessage MyString {\n  // value must not be in list [\"orange\", \"grape\"]\n  string value = 1 [(buf.validate.field).string.not_in = \"orange\", (buf.validate.field).string.not_in = \"grape\"];\n}\n```",
+              "description": "`not_in` specifies that the field value cannot be equal to any\nof the specified values. If the field value is one of the specified values,\nan error message will be generated.\n```proto\nmessage MyString {\n  // value must not be in list [\"orange\", \"grape\"]\n  string value = 1 [(buf.validate.field).string = { not_in: [\"orange\", \"grape\"] }];\n}\n```",
               "label": "repeated",
               "type": "string",
               "longType": "string",
@@ -3015,7 +3015,7 @@
             },
             {
               "name": "email",
-              "description": "`email` specifies that the field value must be a valid email address, for\nexample \"foo@example.com\".\n\nConforms to the definition for a valid email address from the [HTML standard](https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address).\nNote that this standard willfully deviates from [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322),\nwhich allows many unexpected forms of email addresses and will easily match\na typographical error.\n\nIf the field value isn't a valid email address, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid email address\n  string value = 1 [(buf.validate.field).string.email = true];\n}\n```",
+              "description": "`email` specifies that the field value must be a valid email address, for\nexample \"foo@example.com\".\n\nConforms to the definition for a valid email address from the [HTML standard](https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address).\nNote that this standard willfully deviates from [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322),\nwhich allows many unexpected forms of email addresses and will easily match\na typographical error.\n\nIf the field value isn't a valid email address, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid email address\n  string value = 1 [(buf.validate.field).string.email = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3027,7 +3027,7 @@
             },
             {
               "name": "hostname",
-              "description": "`hostname` specifies that the field value must be a valid hostname, for\nexample \"foo.example.com\".\n\nA valid hostname follows the rules below:\n- The name consists of one or more labels, separated by a dot (\".\").\n- Each label can be 1 to 63 alphanumeric characters.\n- A label can contain hyphens (\"-\"), but must not start or end with a hyphen.\n- The right-most label must not be digits only.\n- The name can have a trailing dot—for example, \"foo.example.com.\".\n- The name can be 253 characters at most, excluding the optional trailing dot.\n\nIf the field value isn't a valid hostname, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid hostname\n  string value = 1 [(buf.validate.field).string.hostname = true];\n}\n```",
+              "description": "`hostname` specifies that the field value must be a valid hostname, for\nexample \"foo.example.com\".\n\nA valid hostname follows the rules below:\n- The name consists of one or more labels, separated by a dot (\".\").\n- Each label can be 1 to 63 alphanumeric characters.\n- A label can contain hyphens (\"-\"), but must not start or end with a hyphen.\n- The right-most label must not be digits only.\n- The name can have a trailing dot—for example, \"foo.example.com.\".\n- The name can be 253 characters at most, excluding the optional trailing dot.\n\nIf the field value isn't a valid hostname, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid hostname\n  string value = 1 [(buf.validate.field).string.hostname = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3039,7 +3039,7 @@
             },
             {
               "name": "ip",
-              "description": "`ip` specifies that the field value must be a valid IP (v4 or v6) address.\n\nIPv4 addresses are expected in the dotted decimal format—for example, \"192.168.5.21\".\nIPv6 addresses are expected in their text representation—for example, \"::1\",\nor \"2001:0DB8:ABCD:0012::0\".\n\nBoth formats are well-defined in the internet standard [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986).\nZone identifiers for IPv6 addresses (for example, \"fe80::a%en1\") are supported.\n\nIf the field value isn't a valid IP address, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // value must be a valid IP address\n  string value = 1 [(buf.validate.field).string.ip = true];\n}\n```",
+              "description": "`ip` specifies that the field value must be a valid IP (v4 or v6) address.\n\nIPv4 addresses are expected in the dotted decimal format—for example, \"192.168.5.21\".\nIPv6 addresses are expected in their text representation—for example, \"::1\",\nor \"2001:0DB8:ABCD:0012::0\".\n\nBoth formats are well-defined in the internet standard [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986).\nZone identifiers for IPv6 addresses (for example, \"fe80::a%en1\") are supported.\n\nIf the field value isn't a valid IP address, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // must be a valid IP address\n  string value = 1 [(buf.validate.field).string.ip = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3051,7 +3051,7 @@
             },
             {
               "name": "ipv4",
-              "description": "`ipv4` specifies that the field value must be a valid IPv4 address—for\nexample \"192.168.5.21\". If the field value isn't a valid IPv4 address, an\nerror message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid IPv4 address\n  string value = 1 [(buf.validate.field).string.ipv4 = true];\n}\n```",
+              "description": "`ipv4` specifies that the field value must be a valid IPv4 address—for\nexample \"192.168.5.21\". If the field value isn't a valid IPv4 address, an\nerror message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid IPv4 address\n  string value = 1 [(buf.validate.field).string.ipv4 = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3063,7 +3063,7 @@
             },
             {
               "name": "ipv6",
-              "description": "`ipv6` specifies that the field value must be a valid IPv6 address—for\nexample \"::1\", or \"d7a:115c:a1e0:ab12:4843:cd96:626b:430b\". If the field\nvalue is not a valid IPv6 address, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid IPv6 address\n  string value = 1 [(buf.validate.field).string.ipv6 = true];\n}\n```",
+              "description": "`ipv6` specifies that the field value must be a valid IPv6 address—for\nexample \"::1\", or \"d7a:115c:a1e0:ab12:4843:cd96:626b:430b\". If the field\nvalue is not a valid IPv6 address, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid IPv6 address\n  string value = 1 [(buf.validate.field).string.ipv6 = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3075,7 +3075,7 @@
             },
             {
               "name": "uri",
-              "description": "`uri` specifies that the field value must be a valid URI, for example\n\"https://example.com/foo/bar?baz=quux#frag\".\n\nURI is defined in the internet standard [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986).\nZone Identifiers in IPv6 address literals are supported ([RFC 6874](https://datatracker.ietf.org/doc/html/rfc6874)).\n\nIf the field value isn't a valid URI, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid URI\n  string value = 1 [(buf.validate.field).string.uri = true];\n}\n```",
+              "description": "`uri` specifies that the field value must be a valid URI, for example\n\"https://example.com/foo/bar?baz=quux#frag\".\n\nURI is defined in the internet standard [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986).\nZone Identifiers in IPv6 address literals are supported ([RFC 6874](https://datatracker.ietf.org/doc/html/rfc6874)).\n\nIf the field value isn't a valid URI, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid URI\n  string value = 1 [(buf.validate.field).string.uri = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3087,7 +3087,7 @@
             },
             {
               "name": "uri_ref",
-              "description": "`uri_ref` specifies that the field value must be a valid URI Reference—either\na URI such as \"https://example.com/foo/bar?baz=quux#frag\", or a Relative\nReference such as \"./foo/bar?query\".\n\nURI, URI Reference, and Relative Reference are defined in the internet\nstandard [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986). Zone\nIdentifiers in IPv6 address literals are supported ([RFC 6874](https://datatracker.ietf.org/doc/html/rfc6874)).\n\nIf the field value isn't a valid URI Reference, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // value must be a valid URI Reference\n  string value = 1 [(buf.validate.field).string.uri_ref = true];\n}\n```",
+              "description": "`uri_ref` specifies that the field value must be a valid URI Reference—either\na URI such as \"https://example.com/foo/bar?baz=quux#frag\", or a Relative\nReference such as \"./foo/bar?query\".\n\nURI, URI Reference, and Relative Reference are defined in the internet\nstandard [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986). Zone\nIdentifiers in IPv6 address literals are supported ([RFC 6874](https://datatracker.ietf.org/doc/html/rfc6874)).\n\nIf the field value isn't a valid URI Reference, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // must be a valid URI Reference\n  string value = 1 [(buf.validate.field).string.uri_ref = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3099,7 +3099,7 @@
             },
             {
               "name": "address",
-              "description": "`address` specifies that the field value must be either a valid hostname\n(for example, \"example.com\"), or a valid IP (v4 or v6) address (for example,\n\"192.168.0.1\", or \"::1\"). If the field value isn't a valid hostname or IP,\nan error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid hostname, or ip address\n  string value = 1 [(buf.validate.field).string.address = true];\n}\n```",
+              "description": "`address` specifies that the field value must be either a valid hostname\n(for example, \"example.com\"), or a valid IP (v4 or v6) address (for example,\n\"192.168.0.1\", or \"::1\"). If the field value isn't a valid hostname or IP,\nan error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid hostname, or ip address\n  string value = 1 [(buf.validate.field).string.address = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3111,7 +3111,7 @@
             },
             {
               "name": "uuid",
-              "description": "`uuid` specifies that the field value must be a valid UUID as defined by\n[RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2). If the\nfield value isn't a valid UUID, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid UUID\n  string value = 1 [(buf.validate.field).string.uuid = true];\n}\n```",
+              "description": "`uuid` specifies that the field value must have the textual shape of a\nUUID as defined by\n[RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-4): 32\nhexadecimal digits in five dash-separated groups. Only the shape is\nenforced, so that UUID versions defined in the future are not rejected:\nthe version and variant fields are not checked. If the field value isn't\nshaped like a UUID, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid UUID\n  string value = 1 [(buf.validate.field).string.uuid = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3123,7 +3123,7 @@
             },
             {
               "name": "tuuid",
-              "description": "`tuuid` (trimmed UUID) specifies that the field value must be a valid UUID as\ndefined by [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2) with all dashes\nomitted. If the field value isn't a valid UUID without dashes, an error message\nwill be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid trimmed UUID\n  string value = 1 [(buf.validate.field).string.tuuid = true];\n}\n```",
+              "description": "`tuuid` (trimmed UUID) specifies that the field value must have the\ntextual shape of a UUID as defined by\n[RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-4) with all\ndashes omitted: 32 hexadecimal digits. Only the shape is enforced, so\nthat UUID versions defined in the future are not rejected: the version\nand variant fields are not checked. If the field value isn't shaped like\na UUID without dashes, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid trimmed UUID\n  string value = 1 [(buf.validate.field).string.tuuid = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3135,7 +3135,7 @@
             },
             {
               "name": "ip_with_prefixlen",
-              "description": "`ip_with_prefixlen` specifies that the field value must be a valid IP\n(v4 or v6) address with prefix length—for example, \"192.168.5.21/16\" or\n\"2001:0DB8:ABCD:0012::F1/64\". If the field value isn't a valid IP with\nprefix length, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid IP with prefix length\n   string value = 1 [(buf.validate.field).string.ip_with_prefixlen = true];\n}\n```",
+              "description": "`ip_with_prefixlen` specifies that the field value must be a valid IP\n(v4 or v6) address with prefix length—for example, \"192.168.5.21/16\" or\n\"2001:0DB8:ABCD:0012::F1/64\". If the field value isn't a valid IP with\nprefix length, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid IP with prefix length\n   string value = 1 [(buf.validate.field).string.ip_with_prefixlen = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3147,7 +3147,7 @@
             },
             {
               "name": "ipv4_with_prefixlen",
-              "description": "`ipv4_with_prefixlen` specifies that the field value must be a valid\nIPv4 address with prefix length—for example, \"192.168.5.21/16\". If the\nfield value isn't a valid IPv4 address with prefix length, an error\nmessage will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid IPv4 address with prefix length\n   string value = 1 [(buf.validate.field).string.ipv4_with_prefixlen = true];\n}\n```",
+              "description": "`ipv4_with_prefixlen` specifies that the field value must be a valid\nIPv4 address with prefix length—for example, \"192.168.5.21/16\". If the\nfield value isn't a valid IPv4 address with prefix length, an error\nmessage will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid IPv4 address with prefix length\n   string value = 1 [(buf.validate.field).string.ipv4_with_prefixlen = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3159,7 +3159,7 @@
             },
             {
               "name": "ipv6_with_prefixlen",
-              "description": "`ipv6_with_prefixlen` specifies that the field value must be a valid\nIPv6 address with prefix length—for example, \"2001:0DB8:ABCD:0012::F1/64\".\nIf the field value is not a valid IPv6 address with prefix length,\nan error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid IPv6 address prefix length\n   string value = 1 [(buf.validate.field).string.ipv6_with_prefixlen = true];\n}\n```",
+              "description": "`ipv6_with_prefixlen` specifies that the field value must be a valid\nIPv6 address with prefix length—for example, \"2001:0DB8:ABCD:0012::F1/64\".\nIf the field value is not a valid IPv6 address with prefix length,\nan error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid IPv6 address prefix length\n   string value = 1 [(buf.validate.field).string.ipv6_with_prefixlen = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3171,7 +3171,7 @@
             },
             {
               "name": "ip_prefix",
-              "description": "`ip_prefix` specifies that the field value must be a valid IP (v4 or v6)\nprefix—for example, \"192.168.0.0/16\" or \"2001:0DB8:ABCD:0012::0/64\".\n\nThe prefix must have all zeros for the unmasked bits. For example,\n\"2001:0DB8:ABCD:0012::0/64\" designates the left-most 64 bits for the\nprefix, and the remaining 64 bits must be zero.\n\nIf the field value isn't a valid IP prefix, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // value must be a valid IP prefix\n   string value = 1 [(buf.validate.field).string.ip_prefix = true];\n}\n```",
+              "description": "`ip_prefix` specifies that the field value must be a valid IP (v4 or v6)\nprefix—for example, \"192.168.0.0/16\" or \"2001:0DB8:ABCD:0012::0/64\".\n\nThe prefix must have all zeros for the unmasked bits. For example,\n\"2001:0DB8:ABCD:0012::0/64\" designates the left-most 64 bits for the\nprefix, and the remaining 64 bits must be zero.\n\nIf the field value isn't a valid IP prefix, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // must be a valid IP prefix\n   string value = 1 [(buf.validate.field).string.ip_prefix = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3183,7 +3183,7 @@
             },
             {
               "name": "ipv4_prefix",
-              "description": "`ipv4_prefix` specifies that the field value must be a valid IPv4\nprefix, for example \"192.168.0.0/16\".\n\nThe prefix must have all zeros for the unmasked bits. For example,\n\"192.168.0.0/16\" designates the left-most 16 bits for the prefix,\nand the remaining 16 bits must be zero.\n\nIf the field value isn't a valid IPv4 prefix, an error message\nwill be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid IPv4 prefix\n   string value = 1 [(buf.validate.field).string.ipv4_prefix = true];\n}\n```",
+              "description": "`ipv4_prefix` specifies that the field value must be a valid IPv4\nprefix, for example \"192.168.0.0/16\".\n\nThe prefix must have all zeros for the unmasked bits. For example,\n\"192.168.0.0/16\" designates the left-most 16 bits for the prefix,\nand the remaining 16 bits must be zero.\n\nIf the field value isn't a valid IPv4 prefix, an error message\nwill be generated.\n\n```proto\nmessage MyString {\n  // must be a valid IPv4 prefix\n   string value = 1 [(buf.validate.field).string.ipv4_prefix = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3195,7 +3195,7 @@
             },
             {
               "name": "ipv6_prefix",
-              "description": "`ipv6_prefix` specifies that the field value must be a valid IPv6 prefix—for\nexample, \"2001:0DB8:ABCD:0012::0/64\".\n\nThe prefix must have all zeros for the unmasked bits. For example,\n\"2001:0DB8:ABCD:0012::0/64\" designates the left-most 64 bits for the\nprefix, and the remaining 64 bits must be zero.\n\nIf the field value is not a valid IPv6 prefix, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // value must be a valid IPv6 prefix\n   string value = 1 [(buf.validate.field).string.ipv6_prefix = true];\n}\n```",
+              "description": "`ipv6_prefix` specifies that the field value must be a valid IPv6 prefix—for\nexample, \"2001:0DB8:ABCD:0012::0/64\".\n\nThe prefix must have all zeros for the unmasked bits. For example,\n\"2001:0DB8:ABCD:0012::0/64\" designates the left-most 64 bits for the\nprefix, and the remaining 64 bits must be zero.\n\nIf the field value is not a valid IPv6 prefix, an error message will be\ngenerated.\n\n```proto\nmessage MyString {\n  // must be a valid IPv6 prefix\n   string value = 1 [(buf.validate.field).string.ipv6_prefix = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3207,7 +3207,7 @@
             },
             {
               "name": "host_and_port",
-              "description": "`host_and_port` specifies that the field value must be valid host/port\npair—for example, \"example.com:8080\".\n\nThe host can be one of:\n- An IPv4 address in dotted decimal format—for example, \"192.168.5.21\".\n- An IPv6 address enclosed in square brackets—for example, \"[2001:0DB8:ABCD:0012::F1]\".\n- A hostname—for example, \"example.com\".\n\nThe port is separated by a colon. It must be non-empty, with a decimal number\nin the range of 0-65535, inclusive.",
+              "description": "`host_and_port` specifies that the field value must be a valid host/port\npair—for example, \"example.com:8080\".\n\nThe host can be one of:\n- An IPv4 address in dotted decimal format—for example, \"192.168.5.21\".\n- An IPv6 address enclosed in square brackets—for example, \"[2001:0DB8:ABCD:0012::F1]\".\n- A hostname—for example, \"example.com\".\n\nThe port is separated by a colon. It must be non-empty, with a decimal number\nin the range of 0-65535, inclusive.",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3219,7 +3219,31 @@
             },
             {
               "name": "ulid",
-              "description": "`ulid` specifies that the field value must be a valid ULID (Universally Unique\nLexicographically Sortable Identifier) as defined by the [ULID specification](https://github.com/ulid/spec).\nIf the field value isn't a valid ULID, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid ULID\n  string value = 1 [(buf.validate.field).string.ulid = true];\n}\n```",
+              "description": "`ulid` specifies that the field value must be a valid ULID (Universally Unique\nLexicographically Sortable Identifier) as defined by the [ULID specification](https://github.com/ulid/spec).\nIf the field value isn't a valid ULID, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid ULID\n  string value = 1 [(buf.validate.field).string.ulid = true];\n}\n```",
+              "label": "optional",
+              "type": "bool",
+              "longType": "bool",
+              "fullType": "bool",
+              "ismap": false,
+              "isoneof": true,
+              "oneofdecl": "well_known",
+              "defaultValue": ""
+            },
+            {
+              "name": "protobuf_fqn",
+              "description": "`protobuf_fqn` specifies that the field value must be a valid fully-qualified\nProtobuf name as defined by the [Protobuf Language Specification](https://protobuf.com/docs/language-spec).\n\nA fully-qualified Protobuf name is a dot-separated list of Protobuf identifiers,\nwhere each identifier starts with a letter or underscore and is followed by zero or\nmore letters, underscores, or digits.\n\nExamples: \"buf.validate\", \"google.protobuf.Timestamp\", \"my_package.MyMessage\".\n\nNote: historically, fully-qualified Protobuf names were represented with a leading\ndot (for example, \".buf.validate.StringRules\"). Modern Protobuf does not use the\nleading dot, and most fully-qualified names are represented without it. Use\n`protobuf_dot_fqn` if a leading dot is required.\n\nIf the field value isn't a valid fully-qualified Protobuf name, an error message\nwill be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid fully-qualified Protobuf name\n  string value = 1 [(buf.validate.field).string.protobuf_fqn = true];\n}\n```",
+              "label": "optional",
+              "type": "bool",
+              "longType": "bool",
+              "fullType": "bool",
+              "ismap": false,
+              "isoneof": true,
+              "oneofdecl": "well_known",
+              "defaultValue": ""
+            },
+            {
+              "name": "protobuf_dot_fqn",
+              "description": "`protobuf_dot_fqn` specifies that the field value must be a valid fully-qualified\nProtobuf name with a leading dot, as defined by the\n[Protobuf Language Specification](https://protobuf.com/docs/language-spec).\n\nA fully-qualified Protobuf name with a leading dot is a dot followed by a\ndot-separated list of Protobuf identifiers, where each identifier starts with a\nletter or underscore and is followed by zero or more letters, underscores, or\ndigits.\n\nExamples: \".buf.validate\", \".google.protobuf.Timestamp\", \".my_package.MyMessage\".\n\nNote: this is the historical representation of fully-qualified Protobuf names,\nwhere a leading dot denotes an absolute reference. Modern Protobuf does not use\nthe leading dot, and most fully-qualified names are represented without it. Most\nusers will want to use `protobuf_fqn` instead.\n\nIf the field value isn't a valid fully-qualified Protobuf name with a leading dot,\nan error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid fully-qualified Protobuf name with a leading dot\n  string value = 1 [(buf.validate.field).string.protobuf_dot_fqn = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3231,7 +3255,7 @@
             },
             {
               "name": "well_known_regex",
-              "description": "`well_known_regex` specifies a common well-known pattern\ndefined as a regex. If the field value doesn't match the well-known\nregex, an error message will be generated.\n\n```proto\nmessage MyString {\n  // value must be a valid HTTP header value\n  string value = 1 [(buf.validate.field).string.well_known_regex = KNOWN_REGEX_HTTP_HEADER_VALUE];\n}\n```\n\n#### KnownRegex\n\n`well_known_regex` contains some well-known patterns.\n\n| Name                          | Number | Description                               |\n|-------------------------------|--------|-------------------------------------------|\n| KNOWN_REGEX_UNSPECIFIED       | 0      |                                           |\n| KNOWN_REGEX_HTTP_HEADER_NAME  | 1      | HTTP header name as defined by [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2)  |\n| KNOWN_REGEX_HTTP_HEADER_VALUE | 2      | HTTP header value as defined by [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4) |",
+              "description": "`well_known_regex` specifies a common well-known pattern\ndefined as a regex. If the field value doesn't match the well-known\nregex, an error message will be generated.\n\n```proto\nmessage MyString {\n  // must be a valid HTTP header value\n  string value = 1 [(buf.validate.field).string.well_known_regex = KNOWN_REGEX_HTTP_HEADER_VALUE];\n}\n```\n\n#### KnownRegex\n\n`well_known_regex` contains some well-known patterns.\n\n| Name                          | Number | Description                               |\n|-------------------------------|--------|-------------------------------------------|\n| KNOWN_REGEX_UNSPECIFIED       | 0      |                                           |\n| KNOWN_REGEX_HTTP_HEADER_NAME  | 1      | HTTP header name as defined by [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2)  |\n| KNOWN_REGEX_HTTP_HEADER_VALUE | 2      | HTTP header value as defined by [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4) |",
               "label": "optional",
               "type": "KnownRegex",
               "longType": "KnownRegex",
@@ -3291,7 +3315,7 @@
             },
             {
               "name": "lt",
-              "description": "requires the duration field value to be less than the specified value (field \u003c value). If the field value doesn't meet the required conditions, an error message is generated.\n\n```proto\nmessage MyDuration {\n  // duration must be less than 'P3D' [duration.lt]\n  google.protobuf.Duration value = 1 [(buf.validate.field).duration.lt = { seconds: 259200 }];\n}\n```",
+              "description": "`lt` requires the timestamp field value to be less than the specified value (field \u003c value). If the field value doesn't meet the required conditions, an error message is generated.\n\n```proto\nmessage MyTimestamp {\n  // timestamp must be less than '2023-01-01T00:00:00Z' [timestamp.lt]\n  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.lt = { seconds: 1672444800 }];\n}\n```",
               "label": "optional",
               "type": "Timestamp",
               "longType": "google.protobuf.Timestamp",
@@ -3303,7 +3327,7 @@
             },
             {
               "name": "lte",
-              "description": "requires the timestamp field value to be less than or equal to the specified value (field \u003c= value). If the field value doesn't meet the required conditions, an error message is generated.\n\n```proto\nmessage MyTimestamp {\n  // timestamp must be less than or equal to '2023-05-14T00:00:00Z' [timestamp.lte]\n  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.lte = { seconds: 1678867200 }];\n}\n```",
+              "description": "`lte` requires the timestamp field value to be less than or equal to the specified value (field \u003c= value). If the field value doesn't meet the required conditions, an error message is generated.\n\n```proto\nmessage MyTimestamp {\n  // timestamp must be less than or equal to '2023-05-14T00:00:00Z' [timestamp.lte]\n  google.protobuf.Timestamp value = 1 [(buf.validate.field).timestamp.lte = { seconds: 1678867200 }];\n}\n```",
               "label": "optional",
               "type": "Timestamp",
               "longType": "google.protobuf.Timestamp",
@@ -3315,7 +3339,7 @@
             },
             {
               "name": "lt_now",
-              "description": "`lt_now` specifies that this field, of the `google.protobuf.Timestamp` type, must be less than the current time. `lt_now` can only be used with the `within` rule.\n\n```proto\nmessage MyTimestamp {\n // value must be less than now\n  google.protobuf.Timestamp created_at = 1 [(buf.validate.field).timestamp.lt_now = true];\n}\n```",
+              "description": "`lt_now` specifies that this field, of the `google.protobuf.Timestamp` type, must be less than the current time. `lt_now` can only be used with the `within` rule.\n\n```proto\nmessage MyTimestamp {\n // must be less than now\n  google.protobuf.Timestamp created_at = 1 [(buf.validate.field).timestamp.lt_now = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3351,7 +3375,7 @@
             },
             {
               "name": "gt_now",
-              "description": "`gt_now` specifies that this field, of the `google.protobuf.Timestamp` type, must be greater than the current time. `gt_now` can only be used with the `within` rule.\n\n```proto\nmessage MyTimestamp {\n  // value must be greater than now\n  google.protobuf.Timestamp created_at = 1 [(buf.validate.field).timestamp.gt_now = true];\n}\n```",
+              "description": "`gt_now` specifies that this field, of the `google.protobuf.Timestamp` type, must be greater than the current time. `gt_now` can only be used with the `within` rule.\n\n```proto\nmessage MyTimestamp {\n  // must be greater than now\n  google.protobuf.Timestamp created_at = 1 [(buf.validate.field).timestamp.gt_now = true];\n}\n```",
               "label": "optional",
               "type": "bool",
               "longType": "bool",
@@ -3363,7 +3387,7 @@
             },
             {
               "name": "within",
-              "description": "`within` specifies that this field, of the `google.protobuf.Timestamp` type, must be within the specified duration of the current time. If the field value isn't within the duration, an error message is generated.\n\n```proto\nmessage MyTimestamp {\n  // value must be within 1 hour of now\n  google.protobuf.Timestamp created_at = 1 [(buf.validate.field).timestamp.within = {seconds: 3600}];\n}\n```",
+              "description": "`within` specifies that this field, of the `google.protobuf.Timestamp` type, must be within the specified duration of the current time. If the field value isn't within the duration, an error message is generated.\n\n```proto\nmessage MyTimestamp {\n  // must be within 1 hour of now\n  google.protobuf.Timestamp created_at = 1 [(buf.validate.field).timestamp.within = {seconds: 3600}];\n}\n```",
               "label": "optional",
               "type": "Duration",
               "longType": "google.protobuf.Duration",
@@ -3375,7 +3399,7 @@
             },
             {
               "name": "example",
-              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyTimestamp {\n  google.protobuf.Timestamp value = 1 [\n    (buf.validate.field).timestamp.example = { seconds: 1672444800 },\n    (buf.validate.field).timestamp.example = { seconds: 1672531200 },\n  ];\n}\n```",
+              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyTimestamp {\n  google.protobuf.Timestamp value = 1 [\n    (buf.validate.field).timestamp.example = { seconds: 1672444800 },\n    (buf.validate.field).timestamp.example = { seconds: 1672531200 }\n  ];\n}\n```",
               "label": "repeated",
               "type": "Timestamp",
               "longType": "google.protobuf.Timestamp",
@@ -3411,7 +3435,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // value must be less than 10\n  uint32 value = 1 [(buf.validate.field).uint32.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // must be less than 10\n  uint32 value = 1 [(buf.validate.field).uint32.lt = 10];\n}\n```",
               "label": "optional",
               "type": "uint32",
               "longType": "uint32",
@@ -3423,7 +3447,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // value must be less than or equal to 10\n  uint32 value = 1 [(buf.validate.field).uint32.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // must be less than or equal to 10\n  uint32 value = 1 [(buf.validate.field).uint32.lte = 10];\n}\n```",
               "label": "optional",
               "type": "uint32",
               "longType": "uint32",
@@ -3435,7 +3459,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // value must be greater than 5 [uint32.gt]\n  uint32 value = 1 [(buf.validate.field).uint32.gt = 5];\n\n  // value must be greater than 5 and less than 10 [uint32.gt_lt]\n  uint32 other_value = 2 [(buf.validate.field).uint32 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [uint32.gt_lt_exclusive]\n  uint32 another_value = 3 [(buf.validate.field).uint32 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // must be greater than 5 [uint32.gt]\n  uint32 value = 1 [(buf.validate.field).uint32.gt = 5];\n\n  // must be greater than 5 and less than 10 [uint32.gt_lt]\n  uint32 other_value = 2 [(buf.validate.field).uint32 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [uint32.gt_lt_exclusive]\n  uint32 another_value = 3 [(buf.validate.field).uint32 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "uint32",
               "longType": "uint32",
@@ -3447,7 +3471,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // value must be greater than or equal to 5 [uint32.gte]\n  uint32 value = 1 [(buf.validate.field).uint32.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [uint32.gte_lt]\n  uint32 other_value = 2 [(buf.validate.field).uint32 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [uint32.gte_lt_exclusive]\n  uint32 another_value = 3 [(buf.validate.field).uint32 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt32 {\n  // must be greater than or equal to 5 [uint32.gte]\n  uint32 value = 1 [(buf.validate.field).uint32.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [uint32.gte_lt]\n  uint32 other_value = 2 [(buf.validate.field).uint32 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [uint32.gte_lt_exclusive]\n  uint32 another_value = 3 [(buf.validate.field).uint32 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "uint32",
               "longType": "uint32",
@@ -3459,7 +3483,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyUInt32 {\n  // value must be in list [1, 2, 3]\n  uint32 value = 1 [(buf.validate.field).uint32 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyUInt32 {\n  // must be in list [1, 2, 3]\n  uint32 value = 1 [(buf.validate.field).uint32 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "uint32",
               "longType": "uint32",
@@ -3519,7 +3543,7 @@
             },
             {
               "name": "lt",
-              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // value must be less than 10\n  uint64 value = 1 [(buf.validate.field).uint64.lt = 10];\n}\n```",
+              "description": "`lt` requires the field value to be less than the specified value (field \u003c\nvalue). If the field value is equal to or greater than the specified value,\nan error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // must be less than 10\n  uint64 value = 1 [(buf.validate.field).uint64.lt = 10];\n}\n```",
               "label": "optional",
               "type": "uint64",
               "longType": "uint64",
@@ -3531,7 +3555,7 @@
             },
             {
               "name": "lte",
-              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // value must be less than or equal to 10\n  uint64 value = 1 [(buf.validate.field).uint64.lte = 10];\n}\n```",
+              "description": "`lte` requires the field value to be less than or equal to the specified\nvalue (field \u003c= value). If the field value is greater than the specified\nvalue, an error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // must be less than or equal to 10\n  uint64 value = 1 [(buf.validate.field).uint64.lte = 10];\n}\n```",
               "label": "optional",
               "type": "uint64",
               "longType": "uint64",
@@ -3543,7 +3567,7 @@
             },
             {
               "name": "gt",
-              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // value must be greater than 5 [uint64.gt]\n  uint64 value = 1 [(buf.validate.field).uint64.gt = 5];\n\n  // value must be greater than 5 and less than 10 [uint64.gt_lt]\n  uint64 other_value = 2 [(buf.validate.field).uint64 = { gt: 5, lt: 10 }];\n\n  // value must be greater than 10 or less than 5 [uint64.gt_lt_exclusive]\n  uint64 another_value = 3 [(buf.validate.field).uint64 = { gt: 10, lt: 5 }];\n}\n```",
+              "description": "`gt` requires the field value to be greater than the specified value\n(exclusive). If the value of `gt` is larger than a specified `lt` or\n`lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // must be greater than 5 [uint64.gt]\n  uint64 value = 1 [(buf.validate.field).uint64.gt = 5];\n\n  // must be greater than 5 and less than 10 [uint64.gt_lt]\n  uint64 other_value = 2 [(buf.validate.field).uint64 = { gt: 5, lt: 10 }];\n\n  // must be greater than 10 or less than 5 [uint64.gt_lt_exclusive]\n  uint64 another_value = 3 [(buf.validate.field).uint64 = { gt: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "uint64",
               "longType": "uint64",
@@ -3555,7 +3579,7 @@
             },
             {
               "name": "gte",
-              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // value must be greater than or equal to 5 [uint64.gte]\n  uint64 value = 1 [(buf.validate.field).uint64.gte = 5];\n\n  // value must be greater than or equal to 5 and less than 10 [uint64.gte_lt]\n  uint64 other_value = 2 [(buf.validate.field).uint64 = { gte: 5, lt: 10 }];\n\n  // value must be greater than or equal to 10 or less than 5 [uint64.gte_lt_exclusive]\n  uint64 another_value = 3 [(buf.validate.field).uint64 = { gte: 10, lt: 5 }];\n}\n```",
+              "description": "`gte` requires the field value to be greater than or equal to the specified\nvalue (exclusive). If the value of `gte` is larger than a specified `lt`\nor `lte`, the range is reversed, and the field value must be outside the\nspecified range. If the field value doesn't meet the required conditions,\nan error message is generated.\n\n```proto\nmessage MyUInt64 {\n  // must be greater than or equal to 5 [uint64.gte]\n  uint64 value = 1 [(buf.validate.field).uint64.gte = 5];\n\n  // must be greater than or equal to 5 and less than 10 [uint64.gte_lt]\n  uint64 other_value = 2 [(buf.validate.field).uint64 = { gte: 5, lt: 10 }];\n\n  // must be greater than or equal to 10 or less than 5 [uint64.gte_lt_exclusive]\n  uint64 another_value = 3 [(buf.validate.field).uint64 = { gte: 10, lt: 5 }];\n}\n```",
               "label": "optional",
               "type": "uint64",
               "longType": "uint64",
@@ -3567,7 +3591,7 @@
             },
             {
               "name": "in",
-              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyUInt64 {\n  // value must be in list [1, 2, 3]\n  uint64 value = 1 [(buf.validate.field).uint64 = { in: [1, 2, 3] }];\n}\n```",
+              "description": "`in` requires the field value to be equal to one of the specified values.\nIf the field value isn't one of the specified values, an error message is\ngenerated.\n\n```proto\nmessage MyUInt64 {\n  // must be in list [1, 2, 3]\n  uint64 value = 1 [(buf.validate.field).uint64 = { in: [1, 2, 3] }];\n}\n```",
               "label": "repeated",
               "type": "uint64",
               "longType": "uint64",
@@ -3591,7 +3615,7 @@
             },
             {
               "name": "example",
-              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyUInt64 {\n  uint64 value = 1 [\n    (buf.validate.field).uint64.example = 1,\n    (buf.validate.field).uint64.example = -10\n  ];\n}\n```",
+              "description": "`example` specifies values that the field may have. These values SHOULD\nconform to other rules. `example` values will not impact validation\nbut may be used as helpful guidance on how to populate the given field.\n\n```proto\nmessage MyUInt64 {\n  uint64 value = 1 [\n    (buf.validate.field).uint64.example = 1,\n    (buf.validate.field).uint64.example = 10\n  ];\n}\n```",
               "label": "repeated",
               "type": "uint64",
               "longType": "uint64",
@@ -3627,7 +3651,7 @@
             },
             {
               "name": "rule",
-              "description": "`rule` is a machine-readable path that points to the specific rule that failed validation.\nThis will be a nested field starting from the FieldRules of the field that failed validation.\nFor custom rules, this will provide the path of the rule, e.g. `cel[0]`.\n\nFor example, consider the following message:\n\n```proto\nmessage Message {\n  bool a = 1 [(buf.validate.field).required = true];\n  bool b = 2 [(buf.validate.field).cel = {\n    id: \"custom_rule\",\n    expression: \"!this ? 'b must be true': ''\"\n  }]\n}\n```\n\nIt could produce the following violations:\n\n```textproto\nviolation {\n  rule { element { field_number: 25, field_name: \"required\", field_type: 8 } }\n  ...\n}\nviolation {\n  rule { element { field_number: 23, field_name: \"cel\", field_type: 11, index: 0 } }\n  ...\n}\n```",
+              "description": "`rule` is a machine-readable path that points to the specific rule that failed validation.\nThis will be a nested field starting from the FieldRules of the field that failed validation.\nFor custom rules, this will provide the path of the rule, e.g. `cel[0]`.\n\nFor example, consider the following message:\n\n```proto\nmessage Message {\n  bool a = 1 [(buf.validate.field).required = true];\n  bool b = 2 [(buf.validate.field).cel = {\n    id: \"custom_rule\",\n    expression: \"!this ? 'b must be true': ''\"\n  }];\n}\n```\n\nIt could produce the following violations:\n\n```textproto\nviolation {\n  rule { element { field_number: 25, field_name: \"required\", field_type: 8 } }\n  ...\n}\nviolation {\n  rule { element { field_number: 23, field_name: \"cel\", field_type: 11, index: 0 } }\n  ...\n}\n```",
               "label": "optional",
               "type": "FieldPath",
               "longType": "FieldPath",
