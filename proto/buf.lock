@@ -2,5 +2,5 @@
 version: v2
 deps:
   - name: buf.build/bufbuild/protovalidate
-    commit: 80ab13bee0bf4272b6161a72bf7034e0
-    digest: b5:1aa6a965be5d02d64e1d81954fa2e78ef9d1e33a0c30f92bc2626039006a94deb3a5b05f14ed8893f5c3ffce444ac008f7e968188ad225c4c29c813aa5f2daa1
+    commit: 474a40234d2e4b0b8fb926d19160f307
+    digest: b5:a6b4f095704eaafb025aedc5268b0f2c539a5d43a9b6474d9d7672d6bb66adfa8cdd388e274ddd84ba9c7d6ac429605deded6f629c8c5b6a883e1d38433503e1
